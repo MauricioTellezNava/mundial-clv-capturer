@@ -1,10 +1,10 @@
 name: capture-closing-lines
 on:
   schedule:
-    # Solo durante las horas en que hay partidos (kickoffs ~16:00-03:30 UTC) para
-    # no agotar los minutos gratis de Actions en un repo privado. main.py sale
-    # rápido si no hay partido en la ventana T-15..T-0.
-    - cron: "*/5 16-23,0-3 * * *"
+    # Cada 5 min, 24/7. Repo público => Actions gratis ilimitado, así que cubrimos
+    # cualquier horario de partido (grupos y knockouts) sin riesgo de perder una
+    # ventana. main.py sale rápido si no hay partido en la ventana T-15..T-0.
+    - cron: "*/5 * * * *"
   workflow_dispatch: {}
 jobs:
   capture:
