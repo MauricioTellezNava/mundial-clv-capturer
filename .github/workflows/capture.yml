@@ -1,7 +1,10 @@
 name: capture-closing-lines
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    # Solo durante las horas en que hay partidos (kickoffs ~16:00-03:30 UTC) para
+    # no agotar los minutos gratis de Actions en un repo privado. main.py sale
+    # rápido si no hay partido en la ventana T-15..T-0.
+    - cron: "*/5 16-23,0-3 * * *"
   workflow_dispatch: {}
 jobs:
   capture:
@@ -11,6 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
       - run: pip install -r requirements.txt
       - name: Write service account
         run: printf '%s' "$SERVICE_ACCOUNT_JSON" > service_account.json
